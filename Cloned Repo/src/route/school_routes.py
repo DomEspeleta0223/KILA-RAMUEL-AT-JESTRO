@@ -30,6 +30,19 @@ def get_task_by_id(task_id: str) -> dict:
         "data": task_visible_info
     }
 
+# GET SCHOOL ACCOUNT BY ID ITO YUN RAMUEL 
+@router.get("/specific/verified/account/{user_id}", status_code=status.HTTP_200_OK)
+def get_school_by_id(user_id: str) -> dict:
+    account_info = admin_repositories.get_school_account_by_id(user_id)
+
+    if account_info is None:
+        raise exc.get("NoTaskFound") 
+
+    return {
+        "message": f"{account_info['task_id']}",
+        "data": account_info
+    }
+
 # GET comment by id
 @router.get("/comment/{comment_id}", status_code=status.HTTP_200_OK)
 def get_comment_by_id(comment_id: str) -> dict:
